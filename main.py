@@ -14,6 +14,9 @@ LINE = (
 
 
 def main():
+    # Gate in competition.yaml: 1-200 UTF-8 characters, one line.
+    assert 1 <= len(LINE) <= 200, f"entry line is {len(LINE)} characters"
+    assert "\n" not in LINE, "entry must be a single line"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
